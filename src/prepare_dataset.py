@@ -1,9 +1,5 @@
 """Prépare dataset/{train,validation,test}/<classe>/ à partir du dataset brut NEU.
 
-Le découpage est DÉTERMINISTE (graine fixe) : Personne 1 et Personne 2 obtiennent
-exactement les mêmes ensembles train / validation / test en lançant ce script
-chacun sur leur machine. Le dossier dataset/ n'est donc pas versionné sur Git.
-
 Utilisation (depuis la racine du projet) :
     python src/prepare_dataset.py --raw data_raw
     python src/prepare_dataset.py --raw data_raw --force      # refaire le découpage

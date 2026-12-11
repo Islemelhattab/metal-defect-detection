@@ -27,7 +27,7 @@ from src.common import (  # noqa: E402
 
 LOW_CONFIDENCE = 0.60
 
-st.set_page_config(page_title="Défauts de surface - NEU", page_icon="🔍", layout="wide")
+st.set_page_config(page_title="Défauts de surface - NEU",  layout="wide")
 
 
 @st.cache_resource(show_spinner="Chargement du modèle…")
@@ -55,7 +55,7 @@ def list_test_samples():
 # --------------------------------------------------------------------------- #
 # En-tête et barre latérale
 # --------------------------------------------------------------------------- #
-st.title("🔍 Détection de défauts sur surfaces métalliques")
+st.title("Détection de défauts sur surfaces métalliques")
 st.caption("Classification par CNN des 6 types de défauts du jeu de données NEU Surface Defect Database.")
 
 model_path, is_dummy = find_model()
@@ -76,7 +76,7 @@ if model_path is None:
     st.stop()
 
 if is_dummy:
-    st.warning("⚠️ Modèle FACTICE non entraîné : les prédictions sont aléatoires. "
+    st.warning("Modèle FACTICE non entraîné : les prédictions sont aléatoires. "
                "Placez `models/best_model.keras` pour obtenir de vrais résultats.")
 
 model = load_model(str(model_path))
@@ -103,7 +103,7 @@ else:
     else:
         if "sample_idx" not in st.session_state:
             st.session_state.sample_idx = random.randrange(len(samples))
-        if st.button("🎲 Image aléatoire"):
+        if st.button("Image aléatoire"):
             st.session_state.sample_idx = random.randrange(len(samples))
         path = samples[min(st.session_state.sample_idx, len(samples) - 1)]
         image = Image.open(path)
@@ -114,7 +114,7 @@ else:
 # Prédiction et affichage
 # --------------------------------------------------------------------------- #
 if image is None:
-    st.info("👆 Choisissez une image pour lancer l'analyse.")
+    st.info("Choisissez une image pour lancer l'analyse.")
     st.stop()
 
 x = preprocess_pil(image)
@@ -138,9 +138,9 @@ with col_res:
         st.warning("Confiance faible : le résultat est incertain, à vérifier manuellement.")
     if true_label is not None:
         if true_label == pred_name:
-            st.info(f"✅ Classe réelle : {true_label} - prédiction correcte.")
+            st.info(f" Classe réelle : {true_label} - prédiction correcte.")
         else:
-            st.error(f"❌ Classe réelle : {true_label} - prédiction incorrecte.")
+            st.error(f" Classe réelle : {true_label} - prédiction incorrecte.")
 
     st.subheader("Probabilités des six classes")
     df = pd.DataFrame({"Classe": CLASS_NAMES, "Probabilité": probs}).set_index("Classe")

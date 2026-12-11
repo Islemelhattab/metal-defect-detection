@@ -1,0 +1,3 @@
+fichier,classe_reelle,classe_predite,confiance
+C:\Users\ASUS\Desktop\3eme\Vision\metal-defect-detection\dataset\test\pitted_surface\0018_pitted_surface_4.png,pitted_surface,inclusion,0.69952774
+C:\Users\ASUS\Desktop\3eme\Vision\metal-defect-detection\dataset\test\pitted_surface\0022_pitted_surface_227.png,pitted_surface,inclusion,0.51468277

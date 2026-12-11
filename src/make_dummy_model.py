@@ -1,4 +1,4 @@
-"""(Personne 2) Crée un modèle NON ENTRAÎNÉ pour développer l'interface Streamlit
+"""Crée un modèle NON ENTRAÎNÉ pour développer l'interface Streamlit
 avant que Personne 1 ait livré best_model.keras.
 
     python src/make_dummy_model.py
